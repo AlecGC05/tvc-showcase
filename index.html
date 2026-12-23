@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thrust Vector Control Demonstrator | Alec Garcia-Caceres</title>
-<meta name="claude:search" content="A portfolio page for a senior design project: a thrust vector control demonstrator where a ducted fan on a servo gimbal balances an unstable rocket, built as a class project to a brief for a hypothetical science-center exhibit. Readers watch the demo video by chapter, read how the control loop works, browse the engineering analysis, results and a filterable photo gallery, try a small browser balance simulation, and find the author's role and LinkedIn. Dark hero photo, light bands in plywood tones with red accents, and a short privacy and accessibility note.">
+<meta name="claude:search" content="A portfolio page for a senior design project: a thrust vector control demonstrator where a ducted fan on a servo gimbal balances an unstable rocket, built as a class project to a brief for a hypothetical science-center exhibit. Readers watch the demo video by chapter, read how the control loop works, browse the engineering analysis, results and a filterable photo gallery, try a small browser balance demonstration, and find the author's role and LinkedIn. Dark hero photo, light bands in plywood tones with red accents, and a short privacy and accessibility note.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Senior design project by Alec Garcia-Caceres: a ducted fan on a servo gimbal balances an unstable rocket in a prototype science-center exhibit.">
 <link rel="canonical" href="https://alecgc05.github.io/tvc-showcase/">
@@ -187,6 +187,8 @@ header.site :focus-visible{outline-color:#9cc4ff}
 .split img{width:100%;aspect-ratio:363/560;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 @media(max-width:520px){.split{grid-template-columns:minmax(0,1fr)}.split img{aspect-ratio:4/5;object-position:center 45%}}
 .pics figcaption,.split figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+.eq math.new{color:var(--accent)}
+@media(max-width:520px){.eq{font-size:18px;padding:16px;overflow-x:auto}}
 .bars{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .bars li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
 .bars .track{height:12px;background:var(--alt);border-radius:3px;overflow:hidden}
@@ -591,14 +593,13 @@ details.tx[open]::details-content{block-size:auto}
       </div>
       <div>
         <h3 id="try-h">Try balancing it here</h3>
-        <p>Swing the fan to keep the rocket off its ±30° guards, then watch a PID controller do it.</p>
+        <p>On the exhibit, the joystick swings the fan up to 90° either way. Here's a quick demonstration of what that was like for a visitor: keep the rocket off its guards, then let the computer try.</p>
         <div class="try-btns">
           <button class="btn primary" type="button" id="try-you">You fly</button>
           <button class="btn line" type="button" id="try-pid">Computer flies</button>
-          <button class="btn line" type="button" id="try-nudge" disabled>Nudge it</button>
         </div>
-        <label for="try-in">Fan direction</label>
-        <input type="range" id="try-in" min="-35" max="35" step="1" value="0" disabled aria-describedby="try-help">
+        <label for="try-in">Joystick</label>
+        <input type="range" id="try-in" min="-90" max="90" step="5" value="0" disabled aria-describedby="try-help">
         <div class="try-ends" id="try-help"><span>Rocket turns left</span><span>Rocket turns right</span></div>
         <dl class="try-read">
           <div><dt>Tilt</dt><dd id="try-tilt">0°</dd></div>
@@ -606,7 +607,7 @@ details.tx[open]::details-content{block-size:auto}
           <div><dt>Time up</dt><dd id="try-time">0.0 s</dd></div>
         </dl>
         <p class="try-msg" id="try-msg" role="status"></p>
-        <p class="fine">A simplified browser model, not our firmware or test data. It uses the equation of motion from the dynamics model below with illustrative masses, thrust and gains, and runs at about a quarter of real speed so there's time to react.</p>
+        <p class="fine">An illustration of how the exhibit worked, slowed down so there's time to react. It isn't our firmware or test data.</p>
       </div>
     </div>
 
@@ -646,19 +647,33 @@ details.tx[open]::details-content{block-size:auto}
     <div class="sec-head">
       <p class="kicker">Engineering</p>
       <h2 id="eng-h">What we modeled, measured and changed</h2>
-      <p class="lede">Six pieces of work that shaped the design, and who did each one. Where a number rests on estimates or a makeshift test, it says so.</p>
+      <p class="lede">The main engineering work, and who did each part. Where a number rests on estimates or a makeshift test, it says so.</p>
     </div>
     <div class="rows">
       <article class="row " aria-labelledby="c-model">
         <div class="txt">
           <p class="who">I led</p>
-          <h3 id="c-model">Dynamics model</h3>
+          <h3 id="c-model">Initial dynamics model</h3>
           <p>We summed moments about the pivot, then linearized to get a transfer function from fan angle φ to tilt θ. The model shows that stability depends on gravity, the moment of inertia, and the distance from the pivot to the center of gravity. We used it to estimate the thrust we needed.</p>
           <div class="eq" role="group" aria-label="Equation of motion and transfer function"><math display="block"><mrow><mi>I</mi><mover accent="true"><mi>θ</mi><mo>¨</mo></mover><mo>=</mo><mi>m</mi><mi>g</mi><msub><mi>r</mi><mn>0</mn></msub><mspace width="0.17em"/><mi>sin</mi><mo>&#8289;</mo><mspace width="0.17em"/><mi>θ</mi><mo>−</mo><mi>T</mi><mi>R</mi><mspace width="0.17em"/><mi>sin</mi><mo>&#8289;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></math><math display="block"><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>Θ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mi>Φ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math></div>
           <p>One pole sits in the right half of the s-plane, at <math><mrow><mo form="prefix">+</mo><msqrt><mi>a</mi></msqrt></mrow></math>. That confirms the rocket falls over unless something actively balances it.</p>
+          <p>This was a first pass. It leaves out the cables crossing the pivot and the push the body feels when the servo swings the fan, and the notes treat the rocket as a point mass.</p>
         </div>
         <div class="evi">
           <div class="pics"><figure><button class="zoom" type="button" data-zoom aria-label="Enlarge: hand notes with free-body diagram"><img loading="lazy" decoding="async" class="contain" src="img/fbd.jpg" alt="Handwritten free-body diagram of the rocket on its pivot with the equation of motion."></button><figcaption>My notes: free-body diagram and equation of motion</figcaption></figure><figure><button class="zoom" type="button" data-zoom aria-label="Enlarge: hand notes on the transfer function"><img loading="lazy" decoding="async" class="contain" src="img/tf.jpg" alt="Handwritten notes deriving a transfer function, with a sketch of the s-plane."></button><figcaption>My notes: linearizing, the transfer function and its poles</figcaption></figure></div>
+        </div>
+      </article>
+      <article class="row" aria-labelledby="c-model2">
+        <div class="txt">
+          <p class="who">My follow-up, not yet tested</p>
+          <h3 id="c-model2">Improved dynamics model</h3>
+          <p>Looking back, I added the two effects the initial model missed. The cables act like a torsional spring at the pivot, <math><mrow><msub><mi>K</mi><mtext>eq</mtext></msub></mrow></math>, and swinging the fan puts a reaction moment on the body, <math><mrow><msub><mi>I</mi><mtext>f</mtext></msub><mover accent="true"><mi>φ</mi><mo>¨</mo></mover></mrow></math>. They are the last two terms:</p>
+          <div class="eq" role="group" aria-label="Improved equation of motion and transfer function"><math display="block"><mrow><msub><mi>I</mi><mtext>tot</mtext></msub><mover accent="true"><mi>θ</mi><mo>¨</mo></mover><mo>=</mo><msub><mi>m</mi><mtext>t</mtext></msub><mi>g</mi><msub><mi>r</mi><mtext>cg</mtext></msub><mspace width="0.17em"/><mi>sin</mi><mo>&#8289;</mo><mspace width="0.17em"/><mi>θ</mi><mo>−</mo><msub><mi>F</mi><mtext>t</mtext></msub><msub><mi>r</mi><mtext>f</mtext></msub><mspace width="0.17em"/><mi>sin</mi><mo>&#8289;</mo><mspace width="0.17em"/><mi>φ</mi></mrow></math><math display="block" class="new"><mrow><mspace width="2.6em"/><mo form="infix">−</mo><msub><mi>K</mi><mtext>eq</mtext></msub><mi>θ</mi><mo>−</mo><msub><mi>I</mi><mtext>f</mtext></msub><mover accent="true"><mi>φ</mi><mo>¨</mo></mover></mrow></math><math display="block"><mrow><mfrac><mrow><mi>Θ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mi>Φ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mo form="prefix">−</mo><mo stretchy="false">(</mo><msub><mi>I</mi><mtext>f</mtext></msub><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msub><mi>F</mi><mtext>t</mtext></msub><msub><mi>r</mi><mtext>f</mtext></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>I</mi><mtext>tot</mtext></msub><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msub><mi>K</mi><mtext>eq</mtext></msub><mo>−</mo><msub><mi>m</mi><mtext>t</mtext></msub><mi>g</mi><msub><mi>r</mi><mtext>cg</mtext></msub></mrow></mfrac></mrow></math></div>
+          <p>The rocket is still unstable whenever gravity's term is larger than the cable spring's. For a given moment of inertia, moving the center of gravity closer to the pivot slows the fall.</p>
+          <p>We didn't use this model to design or tune the prototype. <math><mrow><msub><mi>K</mi><mtext>eq</mtext></msub></mrow></math> still has to be measured, and the model hasn't been checked against the rig.</p>
+        </div>
+        <div class="evi">
+          <div class="pics"><figure><button class="zoom" type="button" data-zoom aria-label="Enlarge: improved free-body diagram"><img loading="lazy" decoding="async" class="contain" src="img/fbd2.jpg" alt="Handwritten free-body diagram of the tilted rocket showing gravity, fan thrust, a torsional spring at the pivot and the fan's reaction moment, with the improved equation of motion."></button><figcaption>My notes: cable spring and reaction moment added</figcaption></figure><figure><button class="zoom" type="button" data-zoom aria-label="Enlarge: improved transfer function notes"><img loading="lazy" decoding="async" class="contain" src="img/tf2.jpg" alt="Handwritten notes with the improved transfer function, its poles and zeros, and a pole-zero map with one pole in the right half-plane."></button><figcaption>My notes: transfer function, poles and zeros</figcaption></figure></div>
         </div>
       </article>
       <article class="row " aria-labelledby="c-servo">
@@ -789,7 +804,7 @@ details.tx[open]::details-content{block-size:auto}
           <li>Route every wire that crosses the pivot along its axis by design, for example through a hollow shaft, with flexible wire and strain relief</li>
           <li>A sound-insulated, exhibit-quality enclosure to meet the 70–75 dB noise target in the brief, which we haven't verified</li>
           <li>Better mass distribution to make better use of the fan's thrust</li>
-          <li>A better model: account for the fan's reaction moment and the cables' measured spring stiffness, and size the moment arm from real calculations</li>
+          <li>Measure the cables' spring stiffness, check the improved model against the rig, and size the moment arm from real calculations</li>
           <li>An emergency stop, and a dedicated Raspberry Pi and monitor instead of a laptop</li>
         </ul>
       </div>
@@ -992,12 +1007,12 @@ details.tx[open]::details-content{block-size:auto}
   ['pause', 'ended'].forEach(ev => vid.addEventListener(ev, () => chapList.classList.remove('playing')));
   markChapter();
 
-  /* ---- balance demo: I θ̈ = m g r0 sin θ − T R sin φ, with illustrative values ----
-     Tilt is positive to the right. The slider is the way the rocket will turn, so φ = −slider. */
+  /* ---- balance demo: an illustration of the exhibit, slowed down, with made-up values ----
+     Tilt is positive to the right; the stick points the way the rocket will turn. */
   {
-    const D = Math.PI / 180, A = 32, B = 113, LIM = 30 * D, FAN = 35 * D, SLOW = 0.25, LEN = 20;
-    const KP = 0.6, KI = 0.18, KD = 0.105, DT = 0.002;
-    const you = $('#try-you'), pid = $('#try-pid'), nudge = $('#try-nudge'), inp = $('#try-in'), msg = $('#try-msg');
+    const D = Math.PI / 180, A = 32, B = 36, LIM = 30 * D, FAN = 90 * D, SLOW = 0.25, LEN = 20;
+    const KP = 3.2, KI = 0.4, KD = 0.42, DT = 0.002;
+    const you = $('#try-you'), pid = $('#try-pid'), inp = $('#try-in'), msg = $('#try-msg');
     const body = $('#try-body'), fan = $('#try-fan'), jet = $('#try-jet');
     let mode = null, th = 0, w = 0, integ = 0, u = 0, t = 0, last = 0, raf = 0;
     const deg = x => (Math.round(x / D) || 0).toString().replace('-', '−') + '°';
@@ -1009,7 +1024,7 @@ details.tx[open]::details-content{block-size:auto}
     function stop(text) {
       cancelAnimationFrame(raf); mode = null;
       you.textContent = 'You fly'; pid.textContent = 'Computer flies';
-      nudge.disabled = true; inp.disabled = true; jet.setAttribute('opacity', 0);
+      inp.disabled = true; jet.setAttribute('opacity', 0);
       msg.textContent = text;
     }
     function step() {
@@ -1037,13 +1052,14 @@ details.tx[open]::details-content{block-size:auto}
       mode = m; t = 0; w = 0; integ = 0; u = 0; inp.value = 0;
       th = m === 'pid' ? -LIM : 1.5 * D * (Math.random() < 0.5 ? -1 : 1);
       you.textContent = m === 'you' ? 'Stop' : 'You fly'; pid.textContent = m === 'pid' ? 'Stop' : 'Computer flies';
-      nudge.disabled = false; inp.disabled = m === 'pid'; jet.setAttribute('opacity', 0.9);
-      msg.textContent = m === 'pid' ? 'The controller starts from the guard and stands the rocket up.' : 'Drag the slider, or use the arrow keys.';
+      inp.disabled = m === 'pid'; jet.setAttribute('opacity', 0.9);
+      msg.textContent = m === 'pid' ? 'The controller starts from the guard and stands the rocket up.' : 'Drag the joystick left or right, or use the arrow keys.';
       if (m === 'you') inp.focus({ preventScroll: true });
       last = performance.now(); raf = requestAnimationFrame(frame);
     }
     [[you, 'you'], [pid, 'pid']].forEach(([b, m]) => b.addEventListener('click', () => mode === m ? stop('Stopped.') : start(m)));
-    nudge.addEventListener('click', () => { w += (Math.random() < 0.5 ? -1 : 1) * 1.2; });
+    // Let go and it springs back to center, like the real joystick.
+    ['pointerup', 'pointercancel', 'touchend'].forEach(ev => inp.addEventListener(ev, () => setTimeout(() => { if (mode === 'you') inp.value = 0; }, 0)));
     document.addEventListener('visibilitychange', () => { if (document.hidden && mode) stop('Paused because the page was hidden. Press a button to start again.'); });
     draw();
   }
