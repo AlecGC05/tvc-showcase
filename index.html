@@ -105,7 +105,7 @@ header.site :focus-visible{outline-color:#9cc4ff}
 .video-grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
 .player{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .player video{width:100%;height:100%;object-fit:contain;background:#000}
-.player .status a{color:#fff}
+.player .status a,.player .status button{color:#fff;font:inherit;background:none;border:0;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .player .status{position:absolute;left:12px;bottom:12px;background:#000c;color:#fff;font-size:14px;padding:8px 12px;border-radius:8px}
 .chapters h3{margin-bottom:12px}
 .chapters ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -470,7 +470,7 @@ details.tx[open]::details-content{block-size:auto}
     <div class="video-grid">
       <div>
         <div class="player">
-          <video id="vid" src="tvc-demo.mp4" controls playsinline preload="none" poster="img/poster.jpg" aria-describedby="vid-desc">
+          <video id="vid" src="tvc-demo.mp4?v=fc8bd38f" controls playsinline preload="none" poster="img/poster.jpg" aria-describedby="vid-desc">
             <track kind="captions" src="captions.vtt" srclang="en" label="English">
             Your browser can't play this video.
           </video>
@@ -925,14 +925,46 @@ details.tx[open]::details-content{block-size:auto}
   // the single-file copy carries it inline and decodes it below.
   const external = !!vid.getAttribute('src');
   let ready = external, loading = null, pendingSeek = null;
+  let wantT = 0, tries = 0;
+  /* If the video file fails (dropped connection, or a browser holding a stale piece of it after a site update),
+     try a fresh copy, then the whole file in one go, and only then ask the visitor. */
+  function swapVideo(src, at) {
+    vid.preload = 'metadata';
+    vid.src = src;
+    vid.addEventListener('loadedmetadata', () => { status.hidden = true; if (at > 0.5) vid.currentTime = at; }, { once: true });
+    const p = vid.play(); if (p && p.catch) p.catch(e => { if (e.name === 'NotAllowedError') status.hidden = true; });
+  }
+  function videoFailed(file) {
+    status.textContent = 'The video didn\'t load. ';
+    const again = document.createElement('button');
+    again.type = 'button'; again.textContent = 'Try again';
+    again.addEventListener('click', () => { tries = 0; recover(file); });
+    const a = document.createElement('a');
+    a.href = file; a.textContent = 'Open the video file';
+    status.append(again, a); status.hidden = false;
+  }
+  async function recover(file) {
+    const n = ++tries, at = wantT;
+    chapList.classList.remove('playing');
+    status.textContent = 'Loading the video again…'; status.hidden = false;
+    if (n === 1) return swapVideo(file + '?r=' + Date.now(), at);
+    if (n > 2) return videoFailed(file);
+    try {
+      const r = await fetch(file + '?f=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const total = +r.headers.get('content-length'), rd = r.body.getReader(), parts = [];
+      for (let got = 0, x; !(x = await rd.read()).done;) {
+        parts.push(x.value); got += x.value.length;
+        if (total) status.textContent = `Loading the video again… ${Math.min(99, Math.round(got / total * 100))}%`;
+      }
+      swapVideo(URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })), wantT);
+    } catch (e) { videoFailed(file); }
+  }
   if (external) {
     status.hidden = true;
-    vid.addEventListener('error', () => {
-      status.textContent = 'The video could not be loaded here. ';
-      const a = document.createElement('a');
-      a.href = vid.getAttribute('src'); a.textContent = 'Open the video file';
-      status.append(a); status.hidden = false;
-    });
+    const file = vid.getAttribute('src').split('?')[0];
+    vid.addEventListener('error', () => recover(file));
+    vid.addEventListener('timeupdate', () => { if (vid.currentTime > 0 && !vid.error) wantT = vid.currentTime; });
   }
   /* Captions: the hosted site uses a normal <track>; the single-file copy builds the same cues from inline text. */
   const cc = $('#cc');
@@ -984,6 +1016,7 @@ details.tx[open]::details-content{block-size:auto}
   const startSoon = () => (window.requestIdleCallback ? requestIdleCallback(loadVideo, { timeout: 1500 }) : setTimeout(loadVideo, 300));
   if (!external) { if (document.readyState === 'complete') startSoon(); else addEventListener('load', startSoon); }
   function playFrom(t) {
+    wantT = t;
     vid.currentTime = t;
     // If the file hasn't sent its header yet, seek again as soon as it has.
     if (vid.readyState < 1) vid.addEventListener('loadedmetadata', () => { if (Math.abs(vid.currentTime - t) > 0.5) vid.currentTime = t; }, { once: true });
