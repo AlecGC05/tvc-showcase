@@ -1,0 +1,182 @@
+WEBVTT
+
+00:00.900 --> 00:02.700
+Hi there, I'm Kailash Gupta-Verma,
+
+00:02.800 --> 00:06.100
+and I worked on this project with Nate
+Sapp, Alec Garcia, and Warren Schindler.
+
+00:06.300 --> 00:10.000
+Welcome to our Thrust Vector
+Control 2026 Senior Design Project.
+
+00:10.200 --> 00:12.000
+This is our user interface.
+
+00:12.100 --> 00:17.800
+First, the user can have a quick tutorial showing
+how thrust vectoring and the control system works.
+
+00:18.000 --> 00:23.300
+This gives simplified explanations so that
+science center visitors can understand.
+
+00:23.600 --> 00:28.100
+It'll explain thrust vectoring,
+real-world applications,
+
+00:28.200 --> 00:35.200
+an example, and then I'll show how to use
+control systems so that people understand.
+
+00:35.400 --> 00:38.600
+And then you can compete
+against the computer.
+
+00:39.000 --> 00:44.700
+And for this I'm going to use this joystick,
+where we can select the You versus Computer,
+
+00:44.900 --> 00:49.300
+and it'll be a little bit difficult
+for the user to balance at first.
+
+00:49.900 --> 00:53.000
+For our senior design project, we had
+three performance goals that would deem
+
+00:53.100 --> 00:56.200
+whether or not we successfully built
+our thrust vector control project.
+
+00:56.400 --> 01:01.900
+The first was that the fan rotates in response
+to joystick input in less than 0.25 seconds.
+
+01:02.200 --> 01:05.600
+The second was that the device
+recovers from plus or minus 30 degrees
+
+01:05.700 --> 01:11.000
+to plus or minus 10 degrees, and that's
+within upright, in four out of five trials.
+
+01:11.300 --> 01:16.400
+Finally, we wanted the device to function
+without external input 20-plus times.
+
+01:16.600 --> 01:19.500
+These three performance
+goals will be demonstrated,
+
+01:19.600 --> 01:23.600
+but we wanted to also just provide a
+full run-through of our functionality,
+
+01:23.700 --> 01:27.100
+showing off our user
+interface, the demo itself,
+
+01:27.200 --> 01:32.000
+how the rocket not only gets controlled by
+the user, but also by a control system.
+
+01:32.200 --> 01:35.400
+And finally, the metrics
+at the end of the demo.
+
+01:35.600 --> 01:39.000
+Then the demonstration will
+show some statistics to show
+
+01:39.100 --> 01:42.700
+how effective the control system
+was compared to the user.
+
+01:43.900 --> 01:49.800
+For the first performance goal, we wanted an instant
+response from the servo and the gimbal mechanism.
+
+01:50.000 --> 01:52.700
+When the user moved the joystick
+or dial, we wanted the fan
+
+01:52.800 --> 01:55.700
+to visibly tilt to match in
+under a quarter of a second.
+
+01:55.900 --> 01:57.700
+As you can see, we've accomplished this.
+
+01:57.900 --> 02:04.000
+And when the user actually moves the joystick, the
+gimbal and resulting rocket rotate accordingly.
+
+02:20.400 --> 02:24.300
+For the second performance goal, this
+definitely related to our control system.
+
+02:24.500 --> 02:29.400
+We wanted the rocket tipped 30 degrees
+off vertical to come back to within
+
+02:29.500 --> 02:34.300
+10 degrees of upright in under
+3 seconds, 4 out of 5 times.
+
+02:34.500 --> 02:37.600
+We're gonna demonstrate all
+five trials that we ran
+
+02:37.700 --> 02:41.500
+and show that we met success in this
+factor five times out of five attempts.
+
+02:41.700 --> 02:44.400
+Each time, after you see
+the rocket rotate back,
+
+02:44.500 --> 02:48.800
+you can see that the settling time to
+plus or minus 10 degrees of upright
+
+02:48.900 --> 02:54.200
+was less than three seconds, averaging
+around 1.5 seconds over the five runs.
+
+03:17.900 --> 03:22.600
+Finally, for performance goal three, this
+one was definitely based on reliability.
+
+03:22.900 --> 03:27.100
+With the Science Center being our main customer, we
+knew that there were going to be a ton of visitors
+
+03:27.200 --> 03:31.000
+testing and playing with our demo over
+and over again throughout the day.
+
+03:31.200 --> 03:36.500
+An important thing is that a technician would not be on
+site fixing errors or troubleshooting through issues,
+
+03:36.600 --> 03:39.100
+and so it was incredibly important
+that durability was considered.
+
+03:39.300 --> 03:44.600
+We wanted our exhibit to run 20 or more complete cycles
+with no staff stepping in to reset or adjust it.
+
+03:44.800 --> 03:50.900
+And we were able to do this by simply running
+through the demo 20 times and time-lapsing it.
+
+03:51.100 --> 03:55.200
+And as you can see, we've gone through
+pretending to be science center visitors
+
+03:55.300 --> 03:58.300
+and made sure that this
+part of our project is met.
