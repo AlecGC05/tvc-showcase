@@ -205,6 +205,9 @@ h3+.plain{margin-top:20px}
 .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center}
 .split img{width:100%;aspect-ratio:363/560;object-fit:cover;border-radius:4px}
 @media(max-width:520px){.split{grid-template-columns:minmax(0,1fr)}.split img{aspect-ratio:4/5;object-position:center 45%}}
+.split.notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.split.notes img{aspect-ratio:auto;height:auto;background:#fff}
+@media(max-width:520px){.split.notes{grid-template-columns:minmax(0,1fr)}}
 .bars{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .bars li{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
 .bars .track,.bars .fill{display:block;height:6px}
@@ -549,19 +552,21 @@ dialog.lb::backdrop{background:#0c0c0be6}
         <div class="txt">
           <p class="who">I led</p>
           <h3 id="c-servo">Servo sizing</h3>
-          <p>We modeled the gimbal swinging the fan 90° in 0.4 s with estimated masses, then compared the torque and speed it needs with the HTD-30H datasheet.</p>
+          <p>I modeled the fan as a solid cylinder swinging about one end, speeding up for the first half of the move and slowing down for the second. That gives the torque and top speed the servo needs:</p>
+          <div class="eq" role="group" aria-label="Servo torque and peak speed equations"><math display="block"><mrow><mi>τ</mi><mo>=</mo><mo>(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mi>m</mi><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup><mo>)</mo><mfrac><mrow><mn>4</mn><mi>θ</mi></mrow><msup><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow></math><math display="block"><mrow><msub><mi>ω</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>θ</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow></math></div>
+          <p>Here m, R and L are the fan's mass, radius and length, θ is the angle it swings through and Δt is the time it takes. I used a 90° swing in 0.4 s, with estimates of 150 g, 25 mm and 50 mm for the fan, and compared the results with the HTD-30H datasheet.</p>
           <p class="verdict">Both pass on paper. Speed is the tighter limit.</p>
-        <p class="fine">The rated speed is the datasheet figure at 12.6 V, and our supply is 12 V.</p>
+          <p class="fine">The model leaves out friction and gravity. The rated speed is the datasheet figure at 12.6 V, and our supply is 12 V.</p>
         </div>
         <div class="evi">
-          <ul class="bars" aria-label="Servo requirement compared with rating">
+          <div class="split notes"><div><ul class="bars" aria-label="Servo requirement compared with rating">
           <li class="grp">Torque (kg·cm)</li>
           <li><span>Needed</span><span class="track"><span class="fill hot" style="width:0.2%"></span></span><output>0.059</output></li>
           <li><span>Rated</span><span class="track"><span class="fill" style="width:100%"></span></span><output>30</output></li>
           <li class="grp">Speed (°/s)</li>
           <li><span>Needed</span><span class="track"><span class="fill hot" style="width:90%"></span></span><output>450</output></li>
           <li><span>Rated</span><span class="track"><span class="fill" style="width:100%"></span></span><output>500</output></li>
-        </ul>
+        </ul></div><figure><button class="zoom" type="button" data-zoom aria-label="Enlarge: servo torque notes"><img loading="lazy" decoding="async" width="1264" height="1635" src="img/servonotes.jpg" alt="Handwritten notes titled Torque of servo: the assumptions, a sketch of the fan swinging 45 degrees each way, the inertia of a cylinder about its end, and the required torque equation."></button><figcaption>My notes: servo torque model</figcaption></figure></div>
         </div>
       </article>
       <article class="row " aria-labelledby="c-thrust">
